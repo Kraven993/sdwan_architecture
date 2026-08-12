@@ -1,0 +1,24 @@
+# SD-WAN Architecture Project Summary
+
+## Overview
+This project implements a scalable Software-Defined Wide Area Network (SD-WAN) architecture simulation. It models a multi-branch network environment with a central controller, edge agents deployed at various locations, and a dashboard for monitoring telemetry data.
+
+## Components
+1. **Controller (`controller.main:app`)**
+   - Built with FastAPI.
+   - Manages device registration and heartbeat/telemetry updates.
+   - Tracks link statistics (latency, jitter, packet loss, bandwidth).
+   - Serves real-time data via WebSockets to the dashboard.
+
+2. **Edge Agents (`edge/agent.py`)**
+   - Simulates SD-WAN edge devices placed at multiple geographic locations (e.g., NY, LA, London, Tokyo, Delhi).
+   - Periodically sends telemetry data to the controller.
+
+3. **Dashboard (`dashboard/index.html`)**
+   - Connects to the controller via WebSocket.
+   - Visualizes device connectivity, link health, and overall network topology.
+
+## Simulation Pipeline
+- The system is launched via `simulate.py` or `run_simulation.bat`.
+- The controller is started on port 8000.
+- Multiple edge agents are spawned as separate subprocesses to register and start pushing telemetry data.
